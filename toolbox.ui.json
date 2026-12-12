@@ -1,0 +1,7 @@
+{
+  "optional": [
+    "toolbox.help",
+    "toolbox.extensions"
+  ],
+  "panels": {}
+}

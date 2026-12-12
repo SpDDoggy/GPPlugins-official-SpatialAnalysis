@@ -1,4 +1,4 @@
-# GeoPreviewer 空间分析 1.1.0
+# GeoPreviewer 空间分析 1.1.1
 
 独立的 Windows x64 插件，包含 17 组 86 个工具。桌面右侧工具箱与 MCP 共用 Python Worker、参数目录和算法。插件自带计算依赖，使用 GeoPreviewer 的 CPython 3.14。
 
@@ -6,16 +6,20 @@
 
 ![工具箱与星标收藏](docs/toolbox-star.png) ![缓冲区帮助](docs/toolbox-help.png)
 
+## 版本兼容
+
+同一个 1.1.1 插件包保留基础面板中的帮助、图标与第三方扩展入口。支持能力协商的宿主可读取 toolbox.ui.json，旧宿主沿用原有面板。MCP 的工具名称、参数与算法保持不变。升级插件后需重新核对摘要与授权。
+
 ## 安装与启用
 
-1. 安装支持 toolbox 的 GeoPreviewer 5 开发版。旧版宿主需要先升级。
-2. 在插件管理中安装 SpatialAnalysis-1.1.0.gpplugin。核对插件 ID geo.spatial、来源和摘要，启用并授权 Python 与 Worker。Worker 具有当前用户的操作系统权限。
+1. 安装支持 Python Worker、工具箱帮助和工具箱扩展的 GeoPreviewer 5。基础版本已验证 dev.20261213000539。
+2. 在插件管理中安装 SpatialAnalysis-1.1.1.gpplugin。核对插件 ID geo.spatial、来源和摘要，启用并授权 Python 与 Worker。Worker 具有当前用户的操作系统权限。
 3. 重启 GeoPreviewer，进入地图视图。如需向智能体提供工具，单独启用该插件的 MCP 权限并重连客户端。
 
 也可在安装目录的 app 下用 PowerShell 操作。将路径和摘要替换为实际核对过的值。
 
 ```powershell
-$pkg = 'D:\Plugins\SpatialAnalysis-1.1.0.gpplugin'
+$pkg = 'D:\Plugins\SpatialAnalysis-1.1.1.gpplugin'
 .\GeoPreviewer.Mcp.exe --plugin validate $pkg
 .\GeoPreviewer.Mcp.exe --plugin install $pkg
 $digest = Read-Host '输入已核对的插件内容摘要 digest'
@@ -90,7 +94,7 @@ $digest = Read-Host '输入已核对的插件内容摘要 digest'
 在源码目录运行下列命令。构建机需要 Python 3.11 或以上及 pip。构建脚本按 requirements.txt 下载 Windows x64 二进制依赖，也可用 --vendor 指定已经准备好的依赖目录。输出路径必须尚未存在。
 
 ```powershell
-python -B -X utf8 build.py --host 'D:\GeoPreviewer\app\GeoPreviewer.Mcp.exe' --output '.\SpatialAnalysis-1.1.0.gpplugin'
+python -B -X utf8 build.py --host 'D:\GeoPreviewer\app\GeoPreviewer.Mcp.exe' --output '.\SpatialAnalysis-1.1.1.gpplugin'
 ```
 
 在 make_catalog.py 或 manifest.py 中定义参数，注册对应算法，再由 build.py 生成清单、工具箱和 Worker 目录并调用宿主 pack、validate。派生插件应替换清单 ID、名称、作者及版本。通用协议见 SDK 的 toolbox 主题。test_vector.py 与 test_raster.py 在依赖可导入的环境运行，test_pipeline.py 接收测试 GDB 和输出目录，test_mcp.py 接收发布版 app 目录、插件包、测试 GDB 与可信摘要，测试端需 Pillow。
@@ -101,6 +105,7 @@ python -B -X utf8 build.py --host 'D:\GeoPreviewer\app\GeoPreviewer.Mcp.exe' --o
 
 ```powershell
 python -m pip install -r requirements.txt
+python test_compat.py
 python test_vector.py
 python test_raster.py
 ```

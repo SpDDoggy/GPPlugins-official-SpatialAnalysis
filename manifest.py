@@ -67,6 +67,7 @@ for tool in tools:
         raise ValueError(f"Missing icon or help for {tool['id']}")
     tool.update(icon=entry["icon"],help=entry["help"])
 save("panel.json",dict(children=[],toolbox=tools))
+save("toolbox.ui.json",dict(optional=["toolbox.help","toolbox.extensions"],panels={}))
 
 def arg(kind,label,**props):
     return dict(type=kind, description=label, **props)
@@ -92,10 +93,10 @@ def schema(items):
     assert len(inputs)<=32
     return inputs
 
-manifest=dict(id="geo.spatial",name="空间分析",version="1.1.0",apiVersion="1",author="GeoPreviewer",
+manifest=dict(id="geo.spatial",name="空间分析",version="1.1.1",apiVersion="1",author="GeoPreviewer",
     permissions=["layers.read","selection.read","toolbox.results","worker.run","script.run","mcp.tools"],
     worker=dict(entries=dict(python="main.py"),lifetime="session",
-        files=["main.py","geopreviewer.py","algorithms.json","raster.json","raster.py","vector_io.py","overlay.py","geometry.py","sampling.py","vector.py"]),
+        files=["main.py","geopreviewer.py","toolbox.ui.json","algorithms.json","raster.json","raster.py","vector_io.py","overlay.py","geometry.py","sampling.py","vector.py"]),
     contributes=dict(panels=[dict(id="analysis",title="空间分析",position="right",modes=["map"],icon="SpatialAnalysis",view="panel.json",acceptsTools=True)]),
     mcpTools=[dict(name="catalog",description="列出分析工具，传入 algorithm 查询参数、取值和单位",inputs=dict(algorithm=arg("string","算法 ID"))),
               dict(name="execute",description="矢量空间分析，使用 catalog 查看算法。输入图层需提供 path，多图层数据源还需 layer。",inputs=schema(vector_tools)),

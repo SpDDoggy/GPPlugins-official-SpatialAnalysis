@@ -54,7 +54,7 @@ value 用字符串声明初值，advanced 为 true 时放入高级参数。Worke
 
 ## 向现有工具箱添加工具
 
-宿主插件在目标面板声明 `"acceptsTools": true`。空间分析 1.1.0 开放的目标为 `geo.spatial::analysis`。扩展插件在清单顶层声明 `"dependencies": ["geo.spatial"]`，在自己的面板声明中引用目标。
+宿主插件在目标面板声明 `"acceptsTools": true`。空间分析从 1.1.0 起开放的目标为 `geo.spatial::analysis`。扩展插件在清单顶层声明 `"dependencies": ["geo.spatial"]`，在自己的面板声明中引用目标。
 
 ```json
 {"id":"point","title":"经纬度建点","position":"right","modes":["map"],

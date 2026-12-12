@@ -10,7 +10,7 @@
 
 ## 安装与试用
 
-使用支持工具箱扩展的 GeoPreviewer 5。先安装并启用空间分析 1.1.0。以下命令从 Windows 安装根目录运行，打包目标应为尚不存在的文件。
+使用支持工具箱扩展的 GeoPreviewer 5。先安装并启用空间分析 1.1.0 或更高的兼容版本。以下命令从 Windows 安装根目录运行，打包目标应为尚不存在的文件。
 
 ```powershell
 $gp = (Resolve-Path .\app\GeoPreviewer.Mcp.exe).Path
