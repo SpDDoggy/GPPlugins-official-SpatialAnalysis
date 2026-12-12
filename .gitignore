@@ -1,0 +1,14 @@
+__pycache__/
+*.py[cod]
+.venv/
+.pytest_cache/
+.env
+*.gpplugin
+*.gdb/
+*.gpkg
+*.mdb
+*.tif
+*.tiff
+/vendor/
+/dist/
+/build/

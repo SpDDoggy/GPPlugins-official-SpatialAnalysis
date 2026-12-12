@@ -1,0 +1,1413 @@
+[
+  {
+    "id": "buffer",
+    "title": "缓冲区",
+    "group": "邻近分析",
+    "keywords": "buffer 缓冲带",
+    "parameters": [
+      {
+        "key": "input",
+        "label": "输入要素",
+        "type": "layer",
+        "required": true
+      },
+      {
+        "key": "distance",
+        "label": "缓冲距离",
+        "type": "distance",
+        "required": true,
+        "value": "500",
+        "options": [
+          "米",
+          "千米",
+          "图层单位"
+        ]
+      },
+      {
+        "key": "dissolve",
+        "label": "融合结果",
+        "type": "bool",
+        "required": false,
+        "value": "false"
+      },
+      {
+        "key": "segments",
+        "label": "每象限线段数",
+        "type": "integer",
+        "required": true,
+        "value": "16",
+        "advanced": true
+      }
+    ]
+  },
+  {
+    "id": "multi_ring_buffer",
+    "title": "多环缓冲区",
+    "group": "邻近分析",
+    "keywords": "multi ring buffer",
+    "parameters": [
+      {
+        "key": "input",
+        "label": "输入要素",
+        "type": "layer",
+        "required": true
+      },
+      {
+        "key": "distance",
+        "label": "环间距",
+        "type": "distance",
+        "required": true,
+        "value": "500",
+        "options": [
+          "米",
+          "千米",
+          "图层单位"
+        ]
+      },
+      {
+        "key": "count",
+        "label": "环数",
+        "type": "integer",
+        "required": true,
+        "value": "3"
+      },
+      {
+        "key": "dissolve",
+        "label": "融合结果",
+        "type": "bool",
+        "required": false,
+        "value": "false"
+      }
+    ]
+  },
+  {
+    "id": "nearest",
+    "title": "最近要素",
+    "group": "邻近分析",
+    "keywords": "nearest 最近邻 near",
+    "parameters": [
+      {
+        "key": "input",
+        "label": "目标要素",
+        "type": "layer",
+        "required": true
+      },
+      {
+        "key": "overlay",
+        "label": "邻近要素",
+        "type": "layer",
+        "required": true
+      }
+    ]
+  },
+  {
+    "id": "near_table",
+    "title": "邻近表",
+    "group": "邻近分析",
+    "keywords": "near table",
+    "parameters": [
+      {
+        "key": "input",
+        "label": "目标要素",
+        "type": "layer",
+        "required": true
+      },
+      {
+        "key": "overlay",
+        "label": "叠加要素",
+        "type": "layer",
+        "required": true
+      },
+      {
+        "key": "count",
+        "label": "邻近数量",
+        "type": "integer",
+        "required": true,
+        "value": "5"
+      }
+    ]
+  },
+  {
+    "id": "distance_matrix",
+    "title": "距离矩阵",
+    "group": "邻近分析",
+    "keywords": "distance matrix",
+    "parameters": [
+      {
+        "key": "input",
+        "label": "目标要素",
+        "type": "layer",
+        "required": true
+      },
+      {
+        "key": "overlay",
+        "label": "叠加要素",
+        "type": "layer",
+        "required": true
+      }
+    ]
+  },
+  {
+    "id": "clip",
+    "title": "裁剪",
+    "group": "叠加分析",
+    "keywords": "clip",
+    "parameters": [
+      {
+        "key": "input",
+        "label": "输入要素",
+        "type": "layer",
+        "required": true
+      },
+      {
+        "key": "overlay",
+        "label": "裁剪要素",
+        "type": "layer",
+        "required": true
+      }
+    ]
+  },
+  {
+    "id": "intersect",
+    "title": "相交",
+    "group": "叠加分析",
+    "keywords": "intersect intersection",
+    "parameters": [
+      {
+        "key": "inputs",
+        "label": "输入要素",
+        "type": "layers",
+        "required": true
+      },
+      {
+        "key": "dimension",
+        "label": "输出类型",
+        "type": "choice",
+        "required": true,
+        "value": "最低输入维度",
+        "options": [
+          "最低输入维度",
+          "面",
+          "线",
+          "点"
+        ]
+      },
+      {
+        "key": "attributes",
+        "label": "保留所有属性",
+        "type": "bool",
+        "required": false,
+        "value": "true"
+      }
+    ]
+  },
+  {
+    "id": "union",
+    "title": "联合",
+    "group": "叠加分析",
+    "keywords": "union",
+    "parameters": [
+      {
+        "key": "input",
+        "label": "输入要素",
+        "type": "layer",
+        "required": true
+      },
+      {
+        "key": "overlay",
+        "label": "叠加要素",
+        "type": "layer",
+        "required": true
+      }
+    ]
+  },
+  {
+    "id": "erase",
+    "title": "擦除",
+    "group": "叠加分析",
+    "keywords": "erase",
+    "parameters": [
+      {
+        "key": "input",
+        "label": "输入要素",
+        "type": "layer",
+        "required": true
+      },
+      {
+        "key": "overlay",
+        "label": "叠加要素",
+        "type": "layer",
+        "required": true
+      }
+    ]
+  },
+  {
+    "id": "identity",
+    "title": "标识",
+    "group": "叠加分析",
+    "keywords": "identity",
+    "parameters": [
+      {
+        "key": "input",
+        "label": "输入要素",
+        "type": "layer",
+        "required": true
+      },
+      {
+        "key": "overlay",
+        "label": "叠加要素",
+        "type": "layer",
+        "required": true
+      }
+    ]
+  },
+  {
+    "id": "update",
+    "title": "更新",
+    "group": "叠加分析",
+    "keywords": "update",
+    "parameters": [
+      {
+        "key": "input",
+        "label": "输入要素",
+        "type": "layer",
+        "required": true
+      },
+      {
+        "key": "overlay",
+        "label": "叠加要素",
+        "type": "layer",
+        "required": true
+      }
+    ]
+  },
+  {
+    "id": "symmetric_difference",
+    "title": "对称差",
+    "group": "叠加分析",
+    "keywords": "symmetric difference",
+    "parameters": [
+      {
+        "key": "input",
+        "label": "输入要素",
+        "type": "layer",
+        "required": true
+      },
+      {
+        "key": "overlay",
+        "label": "叠加要素",
+        "type": "layer",
+        "required": true
+      }
+    ]
+  },
+  {
+    "id": "spatial_join",
+    "title": "空间连接",
+    "group": "空间连接",
+    "keywords": "spatial join",
+    "parameters": [
+      {
+        "key": "input",
+        "label": "目标要素",
+        "type": "layer",
+        "required": true
+      },
+      {
+        "key": "overlay",
+        "label": "连接要素",
+        "type": "layer",
+        "required": true
+      },
+      {
+        "key": "join",
+        "label": "连接操作",
+        "type": "choice",
+        "required": true,
+        "value": "一对一",
+        "options": [
+          "一对一",
+          "一对多"
+        ]
+      },
+      {
+        "key": "relation",
+        "label": "匹配关系",
+        "type": "choice",
+        "required": true,
+        "value": "相交",
+        "options": [
+          "相交",
+          "包含",
+          "位于",
+          "接触",
+          "重叠",
+          "穿越",
+          "覆盖",
+          "相等",
+          "相离"
+        ]
+      },
+      {
+        "key": "keep_all",
+        "label": "保留所有目标要素",
+        "type": "bool",
+        "required": false,
+        "value": "true"
+      },
+      {
+        "key": "sum_field",
+        "label": "连接求和字段",
+        "type": "field",
+        "required": false,
+        "source": "overlay"
+      }
+    ]
+  },
+  {
+    "id": "nearest_join",
+    "title": "最近邻连接",
+    "group": "空间连接",
+    "keywords": "nearest join",
+    "parameters": [
+      {
+        "key": "input",
+        "label": "目标要素",
+        "type": "layer",
+        "required": true
+      },
+      {
+        "key": "overlay",
+        "label": "叠加要素",
+        "type": "layer",
+        "required": true
+      }
+    ]
+  },
+  {
+    "id": "spatial_summary",
+    "title": "空间汇总",
+    "group": "空间连接",
+    "keywords": "spatial summary",
+    "parameters": [
+      {
+        "key": "input",
+        "label": "目标要素",
+        "type": "layer",
+        "required": true
+      },
+      {
+        "key": "overlay",
+        "label": "叠加要素",
+        "type": "layer",
+        "required": true
+      },
+      {
+        "key": "relation",
+        "label": "匹配关系",
+        "type": "choice",
+        "required": true,
+        "value": "相交",
+        "options": [
+          "相交",
+          "包含",
+          "位于",
+          "接触",
+          "重叠",
+          "穿越",
+          "覆盖",
+          "相等",
+          "相离"
+        ]
+      },
+      {
+        "key": "sum_field",
+        "label": "统计字段",
+        "type": "field",
+        "required": false,
+        "source": "overlay"
+      }
+    ]
+  },
+  {
+    "id": "extract_attribute",
+    "title": "按属性提取",
+    "group": "提取分析",
+    "keywords": "extract attribute",
+    "parameters": [
+      {
+        "key": "input",
+        "label": "输入要素",
+        "type": "layer",
+        "required": true
+      },
+      {
+        "key": "field",
+        "label": "字段",
+        "type": "field",
+        "required": true,
+        "source": "input"
+      },
+      {
+        "key": "operator",
+        "label": "运算符",
+        "type": "choice",
+        "required": true,
+        "value": "等于",
+        "options": [
+          "等于",
+          "不等于",
+          "大于",
+          "小于",
+          "大于等于",
+          "小于等于",
+          "包含文本"
+        ]
+      },
+      {
+        "key": "value",
+        "label": "属性值",
+        "type": "text",
+        "required": true
+      }
+    ]
+  },
+  {
+    "id": "extract_location",
+    "title": "按位置提取",
+    "group": "提取分析",
+    "keywords": "extract location 空间选择 select",
+    "parameters": [
+      {
+        "key": "input",
+        "label": "输入要素",
+        "type": "layer",
+        "required": true
+      },
+      {
+        "key": "overlay",
+        "label": "叠加要素",
+        "type": "layer",
+        "required": true
+      },
+      {
+        "key": "relation",
+        "label": "匹配关系",
+        "type": "choice",
+        "required": true,
+        "value": "相交",
+        "options": [
+          "相交",
+          "包含",
+          "位于",
+          "接触",
+          "重叠",
+          "穿越",
+          "覆盖",
+          "相等",
+          "相离"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "extract_extent",
+    "title": "按范围提取",
+    "group": "提取分析",
+    "keywords": "extract extent",
+    "parameters": [
+      {
+        "key": "input",
+        "label": "输入要素",
+        "type": "layer",
+        "required": true
+      },
+      {
+        "key": "extent",
+        "label": "范围 xmin,ymin,xmax,ymax",
+        "type": "text",
+        "required": true
+      }
+    ]
+  },
+  {
+    "id": "split",
+    "title": "分割",
+    "group": "提取分析",
+    "keywords": "split",
+    "parameters": [
+      {
+        "key": "input",
+        "label": "输入要素",
+        "type": "layer",
+        "required": true
+      },
+      {
+        "key": "overlay",
+        "label": "分割线",
+        "type": "layer",
+        "required": true
+      }
+    ]
+  },
+  {
+    "id": "dissolve",
+    "title": "融合",
+    "group": "几何处理",
+    "keywords": "dissolve 合并边界",
+    "parameters": [
+      {
+        "key": "input",
+        "label": "输入要素",
+        "type": "layer",
+        "required": true
+      },
+      {
+        "key": "field",
+        "label": "分组字段",
+        "type": "field",
+        "required": false,
+        "source": "input"
+      },
+      {
+        "key": "sum_field",
+        "label": "求和字段",
+        "type": "field",
+        "required": false,
+        "source": "input"
+      }
+    ]
+  },
+  {
+    "id": "simplify",
+    "title": "简化",
+    "group": "几何处理",
+    "keywords": "simplify",
+    "parameters": [
+      {
+        "key": "input",
+        "label": "输入要素",
+        "type": "layer",
+        "required": true
+      },
+      {
+        "key": "distance",
+        "label": "容差",
+        "type": "distance",
+        "required": true,
+        "value": "1",
+        "options": [
+          "米",
+          "千米",
+          "图层单位"
+        ]
+      },
+      {
+        "key": "preserve",
+        "label": "保留拓扑",
+        "type": "bool",
+        "required": false,
+        "value": "true"
+      }
+    ]
+  },
+  {
+    "id": "smooth",
+    "title": "平滑",
+    "group": "几何处理",
+    "keywords": "smooth",
+    "parameters": [
+      {
+        "key": "input",
+        "label": "输入要素",
+        "type": "layer",
+        "required": true
+      },
+      {
+        "key": "count",
+        "label": "迭代次数",
+        "type": "integer",
+        "required": true,
+        "value": "1"
+      }
+    ]
+  },
+  {
+    "id": "densify",
+    "title": "加密",
+    "group": "几何处理",
+    "keywords": "densify",
+    "parameters": [
+      {
+        "key": "input",
+        "label": "输入要素",
+        "type": "layer",
+        "required": true
+      },
+      {
+        "key": "distance",
+        "label": "最大段长",
+        "type": "distance",
+        "required": true,
+        "value": "10",
+        "options": [
+          "米",
+          "千米",
+          "图层单位"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "snap",
+    "title": "捕捉",
+    "group": "几何处理",
+    "keywords": "snap",
+    "parameters": [
+      {
+        "key": "input",
+        "label": "输入要素",
+        "type": "layer",
+        "required": true
+      },
+      {
+        "key": "overlay",
+        "label": "叠加要素",
+        "type": "layer",
+        "required": true
+      },
+      {
+        "key": "distance",
+        "label": "容差",
+        "type": "distance",
+        "required": true,
+        "value": "1",
+        "options": [
+          "米",
+          "千米",
+          "图层单位"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "singlepart",
+    "title": "多部件拆分",
+    "group": "几何处理",
+    "keywords": "singlepart multipart to singlepart",
+    "parameters": [
+      {
+        "key": "input",
+        "label": "输入要素",
+        "type": "layer",
+        "required": true
+      }
+    ]
+  },
+  {
+    "id": "points_to_line",
+    "title": "点转线",
+    "group": "几何转换",
+    "keywords": "points to line",
+    "parameters": [
+      {
+        "key": "input",
+        "label": "输入要素",
+        "type": "layer",
+        "required": true
+      },
+      {
+        "key": "field",
+        "label": "分组字段",
+        "type": "field",
+        "required": false,
+        "source": "input"
+      },
+      {
+        "key": "sort_field",
+        "label": "排序字段",
+        "type": "field",
+        "required": false,
+        "source": "input"
+      }
+    ]
+  },
+  {
+    "id": "lines_to_polygons",
+    "title": "线转面",
+    "group": "几何转换",
+    "keywords": "lines to polygons",
+    "parameters": [
+      {
+        "key": "input",
+        "label": "输入要素",
+        "type": "layer",
+        "required": true
+      }
+    ]
+  },
+  {
+    "id": "polygons_to_lines",
+    "title": "面转线",
+    "group": "几何转换",
+    "keywords": "polygons to lines",
+    "parameters": [
+      {
+        "key": "input",
+        "label": "输入要素",
+        "type": "layer",
+        "required": true
+      }
+    ]
+  },
+  {
+    "id": "feature_to_point",
+    "title": "要素转点",
+    "group": "几何转换",
+    "keywords": "feature to point",
+    "parameters": [
+      {
+        "key": "input",
+        "label": "输入要素",
+        "type": "layer",
+        "required": true
+      },
+      {
+        "key": "inside",
+        "label": "保证内部点",
+        "type": "bool",
+        "required": false,
+        "value": "true"
+      }
+    ]
+  },
+  {
+    "id": "vertices",
+    "title": "顶点提取",
+    "group": "几何转换",
+    "keywords": "vertices",
+    "parameters": [
+      {
+        "key": "input",
+        "label": "输入要素",
+        "type": "layer",
+        "required": true
+      }
+    ]
+  },
+  {
+    "id": "convex_hull",
+    "title": "凸包",
+    "group": "几何构建",
+    "keywords": "convex hull",
+    "parameters": [
+      {
+        "key": "input",
+        "label": "输入要素",
+        "type": "layer",
+        "required": true
+      },
+      {
+        "key": "field",
+        "label": "分组字段",
+        "type": "field",
+        "required": false,
+        "source": "input"
+      }
+    ]
+  },
+  {
+    "id": "minimum_rectangle",
+    "title": "最小外接矩形",
+    "group": "几何构建",
+    "keywords": "minimum rectangle",
+    "parameters": [
+      {
+        "key": "input",
+        "label": "输入要素",
+        "type": "layer",
+        "required": true
+      },
+      {
+        "key": "field",
+        "label": "分组字段",
+        "type": "field",
+        "required": false,
+        "source": "input"
+      }
+    ]
+  },
+  {
+    "id": "minimum_circle",
+    "title": "最小包围圆",
+    "group": "几何构建",
+    "keywords": "minimum circle",
+    "parameters": [
+      {
+        "key": "input",
+        "label": "输入要素",
+        "type": "layer",
+        "required": true
+      },
+      {
+        "key": "field",
+        "label": "分组字段",
+        "type": "field",
+        "required": false,
+        "source": "input"
+      }
+    ]
+  },
+  {
+    "id": "concave_hull",
+    "title": "凹包",
+    "group": "几何构建",
+    "keywords": "concave hull",
+    "parameters": [
+      {
+        "key": "input",
+        "label": "输入要素",
+        "type": "layer",
+        "required": true
+      },
+      {
+        "key": "field",
+        "label": "分组字段",
+        "type": "field",
+        "required": false,
+        "source": "input"
+      },
+      {
+        "key": "ratio",
+        "label": "比例",
+        "type": "number",
+        "required": true,
+        "value": "0.5"
+      }
+    ]
+  },
+  {
+    "id": "voronoi",
+    "title": "泰森多边形",
+    "group": "几何构建",
+    "keywords": "voronoi Thiessen",
+    "parameters": [
+      {
+        "key": "input",
+        "label": "输入要素",
+        "type": "layer",
+        "required": true
+      }
+    ]
+  },
+  {
+    "id": "delaunay",
+    "title": "三角网",
+    "group": "几何构建",
+    "keywords": "delaunay TIN",
+    "parameters": [
+      {
+        "key": "input",
+        "label": "输入要素",
+        "type": "layer",
+        "required": true
+      }
+    ]
+  },
+  {
+    "id": "measure",
+    "title": "几何量算",
+    "group": "几何计算",
+    "keywords": "measure length area 面积 长度 周长",
+    "parameters": [
+      {
+        "key": "input",
+        "label": "输入要素",
+        "type": "layer",
+        "required": true
+      }
+    ]
+  },
+  {
+    "id": "area",
+    "title": "面积",
+    "group": "几何计算",
+    "keywords": "area",
+    "parameters": [
+      {
+        "key": "input",
+        "label": "输入要素",
+        "type": "layer",
+        "required": true
+      }
+    ]
+  },
+  {
+    "id": "length",
+    "title": "长度",
+    "group": "几何计算",
+    "keywords": "length",
+    "parameters": [
+      {
+        "key": "input",
+        "label": "输入要素",
+        "type": "layer",
+        "required": true
+      }
+    ]
+  },
+  {
+    "id": "centroid",
+    "title": "质心",
+    "group": "几何计算",
+    "keywords": "centroid",
+    "parameters": [
+      {
+        "key": "input",
+        "label": "输入要素",
+        "type": "layer",
+        "required": true
+      }
+    ]
+  },
+  {
+    "id": "coordinates",
+    "title": "坐标",
+    "group": "几何计算",
+    "keywords": "coordinates",
+    "parameters": [
+      {
+        "key": "input",
+        "label": "输入要素",
+        "type": "layer",
+        "required": true
+      }
+    ]
+  },
+  {
+    "id": "bearing",
+    "title": "方位角",
+    "group": "几何计算",
+    "keywords": "bearing",
+    "parameters": [
+      {
+        "key": "input",
+        "label": "输入要素",
+        "type": "layer",
+        "required": true
+      }
+    ]
+  },
+  {
+    "id": "random_points",
+    "title": "随机点",
+    "group": "采样分析",
+    "keywords": "random points",
+    "parameters": [
+      {
+        "key": "input",
+        "label": "输入要素",
+        "type": "layer",
+        "required": true
+      },
+      {
+        "key": "count",
+        "label": "数量",
+        "type": "integer",
+        "required": true,
+        "value": "100"
+      },
+      {
+        "key": "seed",
+        "label": "随机种子",
+        "type": "integer",
+        "required": true,
+        "value": "42",
+        "advanced": true
+      }
+    ]
+  },
+  {
+    "id": "points_along_lines",
+    "title": "沿线采样",
+    "group": "采样分析",
+    "keywords": "points along lines",
+    "parameters": [
+      {
+        "key": "input",
+        "label": "输入要素",
+        "type": "layer",
+        "required": true
+      },
+      {
+        "key": "distance",
+        "label": "采样间距",
+        "type": "distance",
+        "required": true,
+        "value": "100",
+        "options": [
+          "米",
+          "千米",
+          "图层单位"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "fishnet",
+    "title": "规则格网",
+    "group": "采样分析",
+    "keywords": "fishnet 网格 grid",
+    "parameters": [
+      {
+        "key": "input",
+        "label": "输入要素",
+        "type": "layer",
+        "required": true
+      },
+      {
+        "key": "distance",
+        "label": "格网边长",
+        "type": "distance",
+        "required": true,
+        "value": "500",
+        "options": [
+          "米",
+          "千米",
+          "图层单位"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "hexagons",
+    "title": "六边形格网",
+    "group": "采样分析",
+    "keywords": "hexagons 蜂窝",
+    "parameters": [
+      {
+        "key": "input",
+        "label": "输入要素",
+        "type": "layer",
+        "required": true
+      },
+      {
+        "key": "distance",
+        "label": "六边形边长",
+        "type": "distance",
+        "required": true,
+        "value": "500",
+        "options": [
+          "米",
+          "千米",
+          "图层单位"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "merge",
+    "title": "合并",
+    "group": "数据管理",
+    "keywords": "merge",
+    "parameters": [
+      {
+        "key": "inputs",
+        "label": "输入要素",
+        "type": "layers",
+        "required": true
+      }
+    ]
+  },
+  {
+    "id": "append",
+    "title": "追加",
+    "group": "数据管理",
+    "keywords": "append",
+    "parameters": [
+      {
+        "key": "inputs",
+        "label": "输入要素",
+        "type": "layers",
+        "required": true
+      }
+    ]
+  },
+  {
+    "id": "reproject",
+    "title": "投影转换",
+    "group": "数据管理",
+    "keywords": "reproject",
+    "parameters": [
+      {
+        "key": "input",
+        "label": "输入要素",
+        "type": "layer",
+        "required": true
+      },
+      {
+        "key": "target_crs",
+        "label": "目标坐标系",
+        "type": "text",
+        "required": true,
+        "value": "EPSG:4326"
+      }
+    ]
+  },
+  {
+    "id": "sort",
+    "title": "按字段排序",
+    "group": "数据管理",
+    "keywords": "sort",
+    "parameters": [
+      {
+        "key": "input",
+        "label": "输入要素",
+        "type": "layer",
+        "required": true
+      },
+      {
+        "key": "field",
+        "label": "字段",
+        "type": "field",
+        "required": true,
+        "source": "input"
+      },
+      {
+        "key": "descending",
+        "label": "降序",
+        "type": "bool",
+        "required": false,
+        "value": "false"
+      }
+    ]
+  },
+  {
+    "id": "calculate",
+    "title": "字段计算",
+    "group": "数据管理",
+    "keywords": "calculate",
+    "parameters": [
+      {
+        "key": "input",
+        "label": "输入要素",
+        "type": "layer",
+        "required": true
+      },
+      {
+        "key": "field",
+        "label": "字段",
+        "type": "field",
+        "required": true,
+        "source": "input"
+      },
+      {
+        "key": "operator",
+        "label": "运算",
+        "type": "choice",
+        "required": true,
+        "value": "加",
+        "options": [
+          "加",
+          "减",
+          "乘",
+          "除"
+        ]
+      },
+      {
+        "key": "operand",
+        "label": "常数",
+        "type": "number",
+        "required": true,
+        "value": "1"
+      },
+      {
+        "key": "column",
+        "label": "输出字段",
+        "type": "text",
+        "required": true,
+        "value": "computed"
+      }
+    ]
+  },
+  {
+    "id": "duplicates",
+    "title": "查询重复要素",
+    "group": "拓扑检查",
+    "keywords": "duplicates",
+    "parameters": [
+      {
+        "key": "input",
+        "label": "输入要素",
+        "type": "layer",
+        "required": true
+      }
+    ]
+  },
+  {
+    "id": "deduplicate",
+    "title": "删除重复要素",
+    "group": "拓扑检查",
+    "keywords": "deduplicate",
+    "parameters": [
+      {
+        "key": "input",
+        "label": "输入要素",
+        "type": "layer",
+        "required": true
+      }
+    ]
+  },
+  {
+    "id": "overlaps",
+    "title": "重叠检查",
+    "group": "拓扑检查",
+    "keywords": "overlaps",
+    "parameters": [
+      {
+        "key": "input",
+        "label": "输入要素",
+        "type": "layer",
+        "required": true
+      }
+    ]
+  },
+  {
+    "id": "gaps",
+    "title": "缝隙检查",
+    "group": "拓扑检查",
+    "keywords": "gaps",
+    "parameters": [
+      {
+        "key": "input",
+        "label": "输入要素",
+        "type": "layer",
+        "required": true
+      }
+    ]
+  },
+  {
+    "id": "invalid",
+    "title": "无效几何检查",
+    "group": "拓扑检查",
+    "keywords": "invalid 自相交",
+    "parameters": [
+      {
+        "key": "input",
+        "label": "输入要素",
+        "type": "layer",
+        "required": true
+      }
+    ]
+  },
+  {
+    "id": "repair",
+    "title": "几何修复",
+    "group": "拓扑检查",
+    "keywords": "repair make valid",
+    "parameters": [
+      {
+        "key": "input",
+        "label": "输入要素",
+        "type": "layer",
+        "required": true
+      }
+    ]
+  },
+  {
+    "id": "mean_center",
+    "title": "平均中心",
+    "group": "空间统计",
+    "keywords": "mean center",
+    "parameters": [
+      {
+        "key": "input",
+        "label": "输入要素",
+        "type": "layer",
+        "required": true
+      },
+      {
+        "key": "field",
+        "label": "分组字段",
+        "type": "field",
+        "required": false,
+        "source": "input"
+      }
+    ]
+  },
+  {
+    "id": "standard_distance",
+    "title": "标准距离",
+    "group": "空间统计",
+    "keywords": "standard distance",
+    "parameters": [
+      {
+        "key": "input",
+        "label": "输入要素",
+        "type": "layer",
+        "required": true
+      },
+      {
+        "key": "field",
+        "label": "分组字段",
+        "type": "field",
+        "required": false,
+        "source": "input"
+      }
+    ]
+  },
+  {
+    "id": "standard_ellipse",
+    "title": "标准差椭圆",
+    "group": "空间统计",
+    "keywords": "standard ellipse",
+    "parameters": [
+      {
+        "key": "input",
+        "label": "输入要素",
+        "type": "layer",
+        "required": true
+      },
+      {
+        "key": "field",
+        "label": "分组字段",
+        "type": "field",
+        "required": false,
+        "source": "input"
+      }
+    ]
+  },
+  {
+    "id": "cluster",
+    "title": "密度聚类",
+    "group": "空间统计",
+    "keywords": "cluster DBSCAN",
+    "parameters": [
+      {
+        "key": "input",
+        "label": "输入要素",
+        "type": "layer",
+        "required": true
+      },
+      {
+        "key": "distance",
+        "label": "搜索半径",
+        "type": "distance",
+        "required": true,
+        "value": "500",
+        "options": [
+          "米",
+          "千米",
+          "图层单位"
+        ]
+      },
+      {
+        "key": "count",
+        "label": "最少要素",
+        "type": "integer",
+        "required": true,
+        "value": "5"
+      }
+    ]
+  }
+]

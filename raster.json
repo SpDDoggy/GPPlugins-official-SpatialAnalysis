@@ -1,0 +1,731 @@
+[
+  {
+    "id": "moran",
+    "title": "全局莫兰指数",
+    "group": "空间统计",
+    "keywords": "moran",
+    "command": "raster",
+    "parameters": [
+      {
+        "key": "input",
+        "label": "输入要素",
+        "type": "layer",
+        "required": true
+      },
+      {
+        "key": "field",
+        "label": "数值字段",
+        "type": "field",
+        "required": true
+      },
+      {
+        "key": "neighbors",
+        "label": "邻居数",
+        "type": "integer",
+        "required": true,
+        "value": "5"
+      }
+    ]
+  },
+  {
+    "id": "local_moran",
+    "title": "局部莫兰指数",
+    "group": "空间统计",
+    "keywords": "local moran",
+    "command": "raster",
+    "parameters": [
+      {
+        "key": "input",
+        "label": "输入要素",
+        "type": "layer",
+        "required": true
+      },
+      {
+        "key": "field",
+        "label": "数值字段",
+        "type": "field",
+        "required": true
+      },
+      {
+        "key": "neighbors",
+        "label": "邻居数",
+        "type": "integer",
+        "required": true,
+        "value": "5"
+      }
+    ]
+  },
+  {
+    "id": "hotspots",
+    "title": "热点分析",
+    "group": "空间统计",
+    "keywords": "hotspots",
+    "command": "raster",
+    "parameters": [
+      {
+        "key": "input",
+        "label": "输入要素",
+        "type": "layer",
+        "required": true
+      },
+      {
+        "key": "field",
+        "label": "数值字段",
+        "type": "field",
+        "required": true
+      },
+      {
+        "key": "neighbors",
+        "label": "邻居数",
+        "type": "integer",
+        "required": true,
+        "value": "5"
+      }
+    ]
+  },
+  {
+    "id": "kmeans",
+    "title": "K 均值聚类",
+    "group": "空间统计",
+    "keywords": "kmeans",
+    "command": "raster",
+    "parameters": [
+      {
+        "key": "input",
+        "label": "输入要素",
+        "type": "layer",
+        "required": true
+      },
+      {
+        "key": "classes",
+        "label": "聚类数",
+        "type": "integer",
+        "required": true,
+        "value": "3"
+      }
+    ]
+  },
+  {
+    "id": "kernel",
+    "title": "核密度",
+    "group": "密度分析",
+    "keywords": "kernel",
+    "command": "raster",
+    "parameters": [
+      {
+        "key": "input",
+        "label": "输入要素",
+        "type": "layer",
+        "required": true
+      },
+      {
+        "key": "radius",
+        "label": "搜索半径（图层单位）",
+        "type": "number",
+        "required": true,
+        "value": "500"
+      },
+      {
+        "key": "cell",
+        "label": "像元大小（图层单位）",
+        "type": "number",
+        "required": true,
+        "value": "100"
+      }
+    ]
+  },
+  {
+    "id": "point_density",
+    "title": "点密度",
+    "group": "密度分析",
+    "keywords": "point density",
+    "command": "raster",
+    "parameters": [
+      {
+        "key": "input",
+        "label": "输入要素",
+        "type": "layer",
+        "required": true
+      },
+      {
+        "key": "radius",
+        "label": "搜索半径（图层单位）",
+        "type": "number",
+        "required": true,
+        "value": "500"
+      },
+      {
+        "key": "cell",
+        "label": "像元大小（图层单位）",
+        "type": "number",
+        "required": true,
+        "value": "100"
+      }
+    ]
+  },
+  {
+    "id": "line_density",
+    "title": "线密度",
+    "group": "密度分析",
+    "keywords": "line density",
+    "command": "raster",
+    "parameters": [
+      {
+        "key": "input",
+        "label": "输入要素",
+        "type": "layer",
+        "required": true
+      },
+      {
+        "key": "radius",
+        "label": "搜索半径（图层单位）",
+        "type": "number",
+        "required": true,
+        "value": "500"
+      },
+      {
+        "key": "cell",
+        "label": "像元大小（图层单位）",
+        "type": "number",
+        "required": true,
+        "value": "100"
+      }
+    ]
+  },
+  {
+    "id": "idw",
+    "title": "反距离权重插值",
+    "group": "空间插值",
+    "keywords": "idw",
+    "command": "raster",
+    "parameters": [
+      {
+        "key": "input",
+        "label": "输入要素",
+        "type": "layer",
+        "required": true
+      },
+      {
+        "key": "field",
+        "label": "数值字段",
+        "type": "field",
+        "required": true
+      },
+      {
+        "key": "cell",
+        "label": "像元大小（图层单位）",
+        "type": "number",
+        "required": true,
+        "value": "100"
+      },
+      {
+        "key": "power",
+        "label": "幂次",
+        "type": "number",
+        "required": true,
+        "value": "2"
+      }
+    ]
+  },
+  {
+    "id": "natural",
+    "title": "自然邻域插值",
+    "group": "空间插值",
+    "keywords": "natural",
+    "command": "raster",
+    "parameters": [
+      {
+        "key": "input",
+        "label": "输入要素",
+        "type": "layer",
+        "required": true
+      },
+      {
+        "key": "field",
+        "label": "数值字段",
+        "type": "field",
+        "required": true
+      },
+      {
+        "key": "cell",
+        "label": "像元大小（图层单位）",
+        "type": "number",
+        "required": true,
+        "value": "100"
+      }
+    ]
+  },
+  {
+    "id": "kriging",
+    "title": "普通克里金插值",
+    "group": "空间插值",
+    "keywords": "kriging",
+    "command": "raster",
+    "parameters": [
+      {
+        "key": "input",
+        "label": "输入要素",
+        "type": "layer",
+        "required": true
+      },
+      {
+        "key": "field",
+        "label": "数值字段",
+        "type": "field",
+        "required": true
+      },
+      {
+        "key": "cell",
+        "label": "像元大小（图层单位）",
+        "type": "number",
+        "required": true,
+        "value": "100"
+      },
+      {
+        "key": "range",
+        "label": "指数模型尺度（图层单位）",
+        "type": "number",
+        "required": true,
+        "value": "1000"
+      }
+    ]
+  },
+  {
+    "id": "raster_math",
+    "title": "栅格计算器",
+    "group": "栅格分析",
+    "keywords": "raster math",
+    "command": "raster",
+    "parameters": [
+      {
+        "key": "input",
+        "label": "输入栅格",
+        "type": "raster",
+        "required": true
+      },
+      {
+        "key": "other",
+        "label": "第二栅格",
+        "type": "raster",
+        "required": true
+      },
+      {
+        "key": "operation",
+        "label": "运算",
+        "type": "choice",
+        "required": true,
+        "value": "加",
+        "options": [
+          "加",
+          "减",
+          "乘",
+          "除",
+          "归一化差值"
+        ]
+      },
+      {
+        "key": "band",
+        "label": "波段",
+        "type": "integer",
+        "required": true,
+        "value": "1",
+        "advanced": true
+      }
+    ]
+  },
+  {
+    "id": "reclass",
+    "title": "重分类",
+    "group": "栅格分析",
+    "keywords": "reclass",
+    "command": "raster",
+    "parameters": [
+      {
+        "key": "input",
+        "label": "输入栅格",
+        "type": "raster",
+        "required": true
+      },
+      {
+        "key": "breaks",
+        "label": "分级断点（逗号分隔）",
+        "type": "text",
+        "required": true,
+        "value": "0,100,500"
+      },
+      {
+        "key": "band",
+        "label": "波段",
+        "type": "integer",
+        "required": true,
+        "value": "1",
+        "advanced": true
+      }
+    ]
+  },
+  {
+    "id": "mask",
+    "title": "掩膜提取",
+    "group": "栅格分析",
+    "keywords": "mask",
+    "command": "raster",
+    "parameters": [
+      {
+        "key": "input",
+        "label": "输入栅格",
+        "type": "raster",
+        "required": true
+      },
+      {
+        "key": "overlay",
+        "label": "区域要素",
+        "type": "layer",
+        "required": true
+      },
+      {
+        "key": "band",
+        "label": "波段",
+        "type": "integer",
+        "required": true,
+        "value": "1",
+        "advanced": true
+      }
+    ]
+  },
+  {
+    "id": "zonal",
+    "title": "分区统计",
+    "group": "栅格分析",
+    "keywords": "zonal",
+    "command": "raster",
+    "parameters": [
+      {
+        "key": "input",
+        "label": "输入栅格",
+        "type": "raster",
+        "required": true
+      },
+      {
+        "key": "overlay",
+        "label": "区域要素",
+        "type": "layer",
+        "required": true
+      },
+      {
+        "key": "band",
+        "label": "波段",
+        "type": "integer",
+        "required": true,
+        "value": "1",
+        "advanced": true
+      }
+    ]
+  },
+  {
+    "id": "resample",
+    "title": "重采样",
+    "group": "栅格分析",
+    "keywords": "resample",
+    "command": "raster",
+    "parameters": [
+      {
+        "key": "input",
+        "label": "输入栅格",
+        "type": "raster",
+        "required": true
+      },
+      {
+        "key": "cell",
+        "label": "像元大小（图层单位）",
+        "type": "number",
+        "required": true,
+        "value": "100"
+      },
+      {
+        "key": "method",
+        "label": "方法",
+        "type": "choice",
+        "required": true,
+        "value": "双线性",
+        "options": [
+          "双线性",
+          "最近邻",
+          "双三次"
+        ]
+      },
+      {
+        "key": "band",
+        "label": "波段",
+        "type": "integer",
+        "required": true,
+        "value": "1",
+        "advanced": true
+      }
+    ]
+  },
+  {
+    "id": "slope",
+    "title": "坡度",
+    "group": "地形分析",
+    "keywords": "slope",
+    "command": "raster",
+    "parameters": [
+      {
+        "key": "input",
+        "label": "输入栅格",
+        "type": "raster",
+        "required": true
+      },
+      {
+        "key": "band",
+        "label": "波段",
+        "type": "integer",
+        "required": true,
+        "value": "1",
+        "advanced": true
+      }
+    ]
+  },
+  {
+    "id": "aspect",
+    "title": "坡向",
+    "group": "地形分析",
+    "keywords": "aspect",
+    "command": "raster",
+    "parameters": [
+      {
+        "key": "input",
+        "label": "输入栅格",
+        "type": "raster",
+        "required": true
+      },
+      {
+        "key": "band",
+        "label": "波段",
+        "type": "integer",
+        "required": true,
+        "value": "1",
+        "advanced": true
+      }
+    ]
+  },
+  {
+    "id": "relief",
+    "title": "起伏度",
+    "group": "地形分析",
+    "keywords": "relief",
+    "command": "raster",
+    "parameters": [
+      {
+        "key": "input",
+        "label": "输入栅格",
+        "type": "raster",
+        "required": true
+      },
+      {
+        "key": "size",
+        "label": "窗口边长（像元）",
+        "type": "integer",
+        "required": true,
+        "value": "3"
+      },
+      {
+        "key": "band",
+        "label": "波段",
+        "type": "integer",
+        "required": true,
+        "value": "1",
+        "advanced": true
+      }
+    ]
+  },
+  {
+    "id": "hillshade",
+    "title": "山体阴影",
+    "group": "地形分析",
+    "keywords": "hillshade",
+    "command": "raster",
+    "parameters": [
+      {
+        "key": "input",
+        "label": "输入栅格",
+        "type": "raster",
+        "required": true
+      },
+      {
+        "key": "azimuth",
+        "label": "方位角",
+        "type": "number",
+        "required": true,
+        "value": "315"
+      },
+      {
+        "key": "altitude",
+        "label": "高度角",
+        "type": "number",
+        "required": true,
+        "value": "45"
+      },
+      {
+        "key": "band",
+        "label": "波段",
+        "type": "integer",
+        "required": true,
+        "value": "1",
+        "advanced": true
+      }
+    ]
+  },
+  {
+    "id": "contours",
+    "title": "等高线",
+    "group": "地形分析",
+    "keywords": "contours",
+    "command": "raster",
+    "parameters": [
+      {
+        "key": "input",
+        "label": "输入栅格",
+        "type": "raster",
+        "required": true
+      },
+      {
+        "key": "interval",
+        "label": "等高距",
+        "type": "number",
+        "required": true,
+        "value": "10"
+      },
+      {
+        "key": "band",
+        "label": "波段",
+        "type": "integer",
+        "required": true,
+        "value": "1",
+        "advanced": true
+      }
+    ]
+  },
+  {
+    "id": "fill",
+    "title": "填洼",
+    "group": "水文分析",
+    "keywords": "fill",
+    "command": "raster",
+    "parameters": [
+      {
+        "key": "input",
+        "label": "输入栅格",
+        "type": "raster",
+        "required": true
+      },
+      {
+        "key": "band",
+        "label": "波段",
+        "type": "integer",
+        "required": true,
+        "value": "1",
+        "advanced": true
+      }
+    ]
+  },
+  {
+    "id": "direction",
+    "title": "流向",
+    "group": "水文分析",
+    "keywords": "direction",
+    "command": "raster",
+    "parameters": [
+      {
+        "key": "input",
+        "label": "输入栅格",
+        "type": "raster",
+        "required": true
+      },
+      {
+        "key": "band",
+        "label": "波段",
+        "type": "integer",
+        "required": true,
+        "value": "1",
+        "advanced": true
+      }
+    ]
+  },
+  {
+    "id": "accumulation",
+    "title": "汇流量",
+    "group": "水文分析",
+    "keywords": "accumulation",
+    "command": "raster",
+    "parameters": [
+      {
+        "key": "input",
+        "label": "输入栅格",
+        "type": "raster",
+        "required": true
+      },
+      {
+        "key": "band",
+        "label": "波段",
+        "type": "integer",
+        "required": true,
+        "value": "1",
+        "advanced": true
+      }
+    ]
+  },
+  {
+    "id": "basins",
+    "title": "流域划分",
+    "group": "水文分析",
+    "keywords": "basins",
+    "command": "raster",
+    "parameters": [
+      {
+        "key": "input",
+        "label": "输入栅格",
+        "type": "raster",
+        "required": true
+      },
+      {
+        "key": "band",
+        "label": "波段",
+        "type": "integer",
+        "required": true,
+        "value": "1",
+        "advanced": true
+      }
+    ]
+  },
+  {
+    "id": "streams",
+    "title": "河网提取",
+    "group": "水文分析",
+    "keywords": "streams",
+    "command": "raster",
+    "parameters": [
+      {
+        "key": "input",
+        "label": "输入栅格",
+        "type": "raster",
+        "required": true
+      },
+      {
+        "key": "threshold",
+        "label": "汇流阈值（像元）",
+        "type": "integer",
+        "required": true,
+        "value": "100"
+      },
+      {
+        "key": "band",
+        "label": "波段",
+        "type": "integer",
+        "required": true,
+        "value": "1",
+        "advanced": true
+      }
+    ]
+  }
+]

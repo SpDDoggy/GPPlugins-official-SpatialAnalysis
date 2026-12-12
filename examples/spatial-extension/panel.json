@@ -1,0 +1,16 @@
+{
+  "children": [],
+  "toolbox": [{
+    "id": "point_xy",
+    "group": "几何构建",
+    "title": "经纬度建点",
+    "keywords": "longitude latitude point XY 坐标",
+    "command": "execute",
+    "icon": "MapLayers",
+    "help": "输入一组 WGS 84 十进制度坐标，生成包含一个点的 GeoJSON 图层。\n经度范围为 −180 至 180，东经为正。纬度范围为 −90 至 90，北纬为正。\n例如，经度填 116.391，纬度填 39.907。输出属性保留原始经度和纬度。",
+    "parameters": [
+      {"key": "longitude", "label": "经度（°）", "type": "number", "required": true, "value": "116.391"},
+      {"key": "latitude", "label": "纬度（°）", "type": "number", "required": true, "value": "39.907"}
+    ]
+  }]
+}

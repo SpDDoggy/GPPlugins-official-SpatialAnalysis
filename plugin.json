@@ -1,0 +1,435 @@
+{
+  "id": "geo.spatial",
+  "name": "空间分析",
+  "version": "1.1.0",
+  "apiVersion": "1",
+  "author": "GeoPreviewer",
+  "permissions": [
+    "layers.read",
+    "selection.read",
+    "toolbox.results",
+    "worker.run",
+    "script.run",
+    "mcp.tools"
+  ],
+  "worker": {
+    "entries": {
+      "python": "main.py"
+    },
+    "lifetime": "session",
+    "files": [
+      "main.py",
+      "geopreviewer.py",
+      "algorithms.json",
+      "raster.json",
+      "raster.py",
+      "vector_io.py",
+      "overlay.py",
+      "geometry.py",
+      "sampling.py",
+      "vector.py"
+    ]
+  },
+  "contributes": {
+    "panels": [
+      {
+        "id": "analysis",
+        "title": "空间分析",
+        "position": "right",
+        "modes": [
+          "map"
+        ],
+        "icon": "SpatialAnalysis",
+        "view": "panel.json",
+        "acceptsTools": true
+      }
+    ]
+  },
+  "mcpTools": [
+    {
+      "name": "catalog",
+      "description": "列出分析工具，传入 algorithm 查询参数、取值和单位",
+      "inputs": {
+        "algorithm": {
+          "type": "string",
+          "description": "算法 ID"
+        }
+      }
+    },
+    {
+      "name": "execute",
+      "description": "矢量空间分析，使用 catalog 查看算法。输入图层需提供 path，多图层数据源还需 layer。",
+      "inputs": {
+        "algorithm": {
+          "type": "string",
+          "description": "算法 ID，使用 catalog 查询",
+          "required": true
+        },
+        "input_result": {
+          "type": "result",
+          "description": "源几何快照或上一步分析结果"
+        },
+        "output_name": {
+          "type": "string",
+          "description": "输出名称"
+        },
+        "input": {
+          "type": "object",
+          "description": "输入要素",
+          "properties": {
+            "path": {
+              "type": "string",
+              "description": "绝对路径",
+              "required": true
+            },
+            "table_id": {
+              "type": "integer",
+              "description": "宿主表号"
+            },
+            "layer": {
+              "type": "string",
+              "description": "源图层名"
+            },
+            "ids": {
+              "type": "array",
+              "description": "源要素编号",
+              "items": {
+                "type": "integer",
+                "description": "要素 ID"
+              },
+              "minItems": 1
+            }
+          }
+        },
+        "unit": {
+          "type": "string",
+          "description": "距离单位"
+        },
+        "distance": {
+          "type": "number",
+          "description": "搜索半径"
+        },
+        "dissolve": {
+          "type": "boolean",
+          "description": "融合结果"
+        },
+        "segments": {
+          "type": "integer",
+          "description": "每象限线段数"
+        },
+        "count": {
+          "type": "integer",
+          "description": "最少要素"
+        },
+        "overlay": {
+          "type": "object",
+          "description": "叠加要素",
+          "properties": {
+            "path": {
+              "type": "string",
+              "description": "绝对路径",
+              "required": true
+            },
+            "table_id": {
+              "type": "integer",
+              "description": "宿主表号"
+            },
+            "layer": {
+              "type": "string",
+              "description": "源图层名"
+            },
+            "ids": {
+              "type": "array",
+              "description": "源要素编号",
+              "items": {
+                "type": "integer",
+                "description": "要素 ID"
+              },
+              "minItems": 1
+            }
+          }
+        },
+        "inputs": {
+          "type": "array",
+          "description": "输入要素",
+          "items": {
+            "type": "object",
+            "description": "图层",
+            "properties": {
+              "path": {
+                "type": "string",
+                "description": "绝对路径",
+                "required": true
+              },
+              "table_id": {
+                "type": "integer",
+                "description": "宿主表号"
+              },
+              "layer": {
+                "type": "string",
+                "description": "源图层名"
+              },
+              "ids": {
+                "type": "array",
+                "description": "源要素编号",
+                "items": {
+                  "type": "integer",
+                  "description": "要素 ID"
+                },
+                "minItems": 1
+              }
+            }
+          },
+          "minItems": 1
+        },
+        "dimension": {
+          "type": "string",
+          "description": "输出类型"
+        },
+        "attributes": {
+          "type": "boolean",
+          "description": "保留所有属性"
+        },
+        "join": {
+          "type": "string",
+          "description": "连接操作"
+        },
+        "relation": {
+          "type": "string",
+          "description": "匹配关系"
+        },
+        "keep_all": {
+          "type": "boolean",
+          "description": "保留所有目标要素"
+        },
+        "sum_field": {
+          "type": "string",
+          "description": "求和字段"
+        },
+        "field": {
+          "type": "string",
+          "description": "分组字段"
+        },
+        "operator": {
+          "type": "string",
+          "description": "运算"
+        },
+        "value": {
+          "type": "string",
+          "description": "属性值"
+        },
+        "extent": {
+          "type": "string",
+          "description": "范围 xmin,ymin,xmax,ymax"
+        },
+        "preserve": {
+          "type": "boolean",
+          "description": "保留拓扑"
+        },
+        "sort_field": {
+          "type": "string",
+          "description": "排序字段"
+        },
+        "inside": {
+          "type": "boolean",
+          "description": "保证内部点"
+        },
+        "ratio": {
+          "type": "number",
+          "description": "比例"
+        },
+        "seed": {
+          "type": "integer",
+          "description": "随机种子"
+        },
+        "target_crs": {
+          "type": "string",
+          "description": "目标坐标系"
+        },
+        "descending": {
+          "type": "boolean",
+          "description": "降序"
+        },
+        "operand": {
+          "type": "number",
+          "description": "常数"
+        },
+        "column": {
+          "type": "string",
+          "description": "输出字段"
+        },
+        "overlay_result": {
+          "type": "result",
+          "description": "叠加图层的快照或结果"
+        }
+      }
+    },
+    {
+      "name": "raster",
+      "description": "栅格、地形、水文、插值、密度及空间统计。用 catalog 查看算法参数。",
+      "inputs": {
+        "algorithm": {
+          "type": "string",
+          "description": "算法 ID，使用 catalog 查询",
+          "required": true
+        },
+        "input_result": {
+          "type": "result",
+          "description": "源几何快照或上一步分析结果"
+        },
+        "output_name": {
+          "type": "string",
+          "description": "输出名称"
+        },
+        "input": {
+          "type": "object",
+          "description": "输入栅格",
+          "properties": {
+            "path": {
+              "type": "string",
+              "description": "绝对路径",
+              "required": true
+            },
+            "table_id": {
+              "type": "integer",
+              "description": "宿主表号"
+            },
+            "layer": {
+              "type": "string",
+              "description": "源图层名"
+            },
+            "ids": {
+              "type": "array",
+              "description": "源要素编号",
+              "items": {
+                "type": "integer",
+                "description": "要素 ID"
+              },
+              "minItems": 1
+            }
+          }
+        },
+        "field": {
+          "type": "string",
+          "description": "数值字段"
+        },
+        "neighbors": {
+          "type": "integer",
+          "description": "邻居数"
+        },
+        "classes": {
+          "type": "integer",
+          "description": "聚类数"
+        },
+        "radius": {
+          "type": "number",
+          "description": "搜索半径（图层单位）"
+        },
+        "cell": {
+          "type": "number",
+          "description": "像元大小（图层单位）"
+        },
+        "power": {
+          "type": "number",
+          "description": "幂次"
+        },
+        "range": {
+          "type": "number",
+          "description": "指数模型尺度（图层单位）"
+        },
+        "other": {
+          "type": "object",
+          "description": "第二栅格",
+          "properties": {
+            "path": {
+              "type": "string",
+              "description": "绝对路径",
+              "required": true
+            },
+            "table_id": {
+              "type": "integer",
+              "description": "宿主表号"
+            },
+            "layer": {
+              "type": "string",
+              "description": "源图层名"
+            },
+            "ids": {
+              "type": "array",
+              "description": "源要素编号",
+              "items": {
+                "type": "integer",
+                "description": "要素 ID"
+              },
+              "minItems": 1
+            }
+          }
+        },
+        "operation": {
+          "type": "string",
+          "description": "运算"
+        },
+        "band": {
+          "type": "integer",
+          "description": "波段"
+        },
+        "breaks": {
+          "type": "string",
+          "description": "分级断点（逗号分隔）"
+        },
+        "overlay": {
+          "type": "object",
+          "description": "区域要素",
+          "properties": {
+            "path": {
+              "type": "string",
+              "description": "绝对路径",
+              "required": true
+            },
+            "table_id": {
+              "type": "integer",
+              "description": "宿主表号"
+            },
+            "layer": {
+              "type": "string",
+              "description": "源图层名"
+            },
+            "ids": {
+              "type": "array",
+              "description": "源要素编号",
+              "items": {
+                "type": "integer",
+                "description": "要素 ID"
+              },
+              "minItems": 1
+            }
+          }
+        },
+        "method": {
+          "type": "string",
+          "description": "方法"
+        },
+        "size": {
+          "type": "integer",
+          "description": "窗口边长（像元）"
+        },
+        "azimuth": {
+          "type": "number",
+          "description": "方位角"
+        },
+        "altitude": {
+          "type": "number",
+          "description": "高度角"
+        },
+        "interval": {
+          "type": "number",
+          "description": "等高距"
+        },
+        "threshold": {
+          "type": "integer",
+          "description": "汇流阈值（像元）"
+        }
+      }
+    }
+  ]
+}

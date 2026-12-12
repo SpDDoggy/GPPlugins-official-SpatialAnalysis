@@ -1,0 +1,29 @@
+{
+  "id": "example.point",
+  "name": "经纬度建点",
+  "version": "1.0.0",
+  "apiVersion": "1",
+  "dependencies": ["geo.spatial"],
+  "permissions": ["layers.read", "selection.read", "toolbox.results", "worker.run", "script.run", "mcp.tools"],
+  "worker": {
+    "entries": {"python": "main.py"},
+    "lifetime": "once",
+    "files": ["main.py", "geopreviewer.py"]
+  },
+  "contributes": {
+    "panels": [{
+      "id": "point", "title": "经纬度建点", "position": "right", "modes": ["map"],
+      "view": "panel.json", "extendsToolbox": "geo.spatial::analysis"
+    }]
+  },
+  "mcpTools": [{
+    "name": "execute",
+    "description": "将一组 WGS 84 经纬度写入单点 GeoJSON 图层",
+    "inputs": {
+      "algorithm": {"type": "string", "description": "算法 ID", "enum": ["point_xy"], "required": true},
+      "longitude": {"type": "number", "description": "经度（十进制度）", "minimum": -180, "maximum": 180, "required": true},
+      "latitude": {"type": "number", "description": "纬度（十进制度）", "minimum": -90, "maximum": 90, "required": true},
+      "output_name": {"type": "string", "description": "输出名称"}
+    }
+  }]
+}

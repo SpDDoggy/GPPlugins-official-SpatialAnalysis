@@ -1,0 +1,5 @@
+# Preserve byte-exact plugin inputs across platforms.
+*.py -text
+*.json -text
+*.png binary
+*.md text eol=lf
