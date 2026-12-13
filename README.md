@@ -1,5 +1,7 @@
 # GeoPreviewer 空间分析 1.1.1
 
+[项目仓库](https://github.com/SpDDoggy/GPPlugins-official-SpatialAnalysis) · [版本下载](https://github.com/SpDDoggy/GPPlugins-official-SpatialAnalysis/releases) · [更新记录](CHANGELOG.md) · [问题反馈](https://github.com/SpDDoggy/GPPlugins-official-SpatialAnalysis/issues)
+
 独立的 Windows x64 插件，包含 17 组 86 个工具。桌面右侧工具箱与 MCP 共用 Python Worker、参数目录和算法。插件自带计算依赖，使用 GeoPreviewer 的 CPython 3.14。
 
 [矢量分析](VECTOR.md) · [工具箱接口](docs/toolbox.md) · [第三方扩展示例](examples/spatial-extension/README.md)
@@ -118,3 +120,15 @@ python test_mcp.py $app $package $gdb $digest
 ```
 
 `$app` 为宿主 app 目录，`$package` 为 gpplugin 文件，`$gdb` 为含测试图层的成果矢量数据.gdb，`$digest` 为独立核对过的插件内容摘要。可追加经纬度建点示例包路径及其内容摘要，联合验证两个插件。
+
+## 发布到扩展超市
+
+[marketplace.json](marketplace.json) 提供分类、标签、[图标](assets/NOTICE.md)和截图。扩展超市从 README 读取详情，插件 ID 和版本来自 `plugin.json`。
+
+每个版本使用独立的输出目录。生成或取得已验证的插件包后，在仓库根目录执行以下命令。
+
+```powershell
+python -B -X utf8 release.py --host 'D:\GeoPreviewer\app\GeoPreviewer.Mcp.exe' --package '.\dist\1.1.1\SpatialAnalysis-1.1.1.gpplugin'
+```
+
+命令校验插件和基础面板，在插件包旁生成 `release.json` 和 `SHA256SUMS`，保留原包及内容摘要。发布时将三个文件一同附加到 `v1.1.1` 的 Release。旧版 GeoPreviewer 仍可单独安装 `.gpplugin`。

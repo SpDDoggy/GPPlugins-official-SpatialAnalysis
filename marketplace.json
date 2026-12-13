@@ -1,0 +1,22 @@
+{
+  "schemaVersion": 1,
+  "category": "spatial-analysis",
+  "tags": [
+    "空间分析",
+    "缓冲区",
+    "叠加分析",
+    "矢量",
+    "栅格",
+    "MCP"
+  ],
+  "icon": "assets/icon.svg",
+  "screenshots": [
+    "docs/toolbox-star.png",
+    "docs/toolbox-help.png"
+  ],
+  "readme": "README.md",
+  "changelog": "CHANGELOG.md",
+  "languages": [
+    "zh-CN"
+  ]
+}
