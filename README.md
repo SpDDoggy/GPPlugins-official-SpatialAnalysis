@@ -1,6 +1,17 @@
-# GeoPreviewer 空间分析 1.1.1
+# 空间分析
 
 [项目仓库](https://github.com/SpDDoggy/GPPlugins-official-SpatialAnalysis) · [版本下载](https://github.com/SpDDoggy/GPPlugins-official-SpatialAnalysis/releases) · [更新记录](CHANGELOG.md) · [问题反馈](https://github.com/SpDDoggy/GPPlugins-official-SpatialAnalysis/issues)
+
+从缓冲区、叠加分析到栅格计算，17 组共 86 个工具可在地图工具箱或 MCP 中调用。
+
+## 主要功能
+
+- 邻近分析：创建缓冲区，查找最近要素，计算要素间的距离。
+- 叠加分析：通过裁剪、相交和擦除提取目标区域。
+- 栅格分析：对栅格数据进行计算，结合矢量要素提取像元值。
+- 工具扩展：收藏常用工具，查看参数帮助，接入第三方工具。
+
+## 运行环境
 
 独立的 Windows x64 插件，包含 17 组 86 个工具。桌面右侧工具箱与 MCP 共用 Python Worker、参数目录和算法。插件自带计算依赖，使用 GeoPreviewer 的 CPython 3.14。
 
